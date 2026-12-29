@@ -1,0 +1,7 @@
+employee_id,first_name,last_name,work_email,date_of_joining,employment_type,department,team,designation,band,location,reporting_manager_id,probation_end_date,leave_policy,opening_earned_leave
+KL0001,Vikram,Menon,vikram.menon@kestrel.example,02-04-2018,Full-time,Leadership,Leadership,Chief Executive Officer,B4,Bengaluru,,,Leadership-B4,30
+KL0007,Priya,Nair,priya.nair@kestrel.example,11-06-2019,Full-time,Operations,Fleet South,Operations Manager,B3,Bengaluru,KL0001,,Standard-B1-B3,22
+KL0042,Ananya,Rao,ananya.rao@kestrel.example,14-03-2022,Full-time,Operations,Fleet South,Team Lead,B2,Bengaluru,KL0007,,Standard-B1-B3,11.5
+KL0118,Rohan,Kulkarni,rohan.kulkarni@kestrel.example,03-01-2024,Full-time,Finance,Accounts,Accounts Executive,B1,Pune,KL0009,,Standard-B1-B3,8
+KL0009,Meera,Joshi,meera.joshi@kestrel.example,20-08-2019,Full-time,Finance,Accounts,Finance Manager,B3,Pune,KL0001,,Standard-B1-B3,25
+KL0301,Arjun,Shetty,arjun.shetty@kestrel.example,05-12-2026,Full-time,Operations,Fleet South,Fleet Coordinator,B1,Bengaluru,KL0042,05-06-2027,Standard-B1-B3,0

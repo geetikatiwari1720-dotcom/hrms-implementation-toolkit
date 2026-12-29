@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HRMS Implementation Toolkit | Geetika Tiwari</title>
+<style>
+  :root { --ink:#1f2933; --muted:#52606d; --line:#d9e2ec; --accent:#0f766e; --soft:#e6f4f1; --warn:#fff7e6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color:var(--ink); font-size:15px; line-height:1.5; background:#fff; }
+  header.hero { background:var(--accent); color:#fff; padding:36px 24px 28px; }
+  header.hero .wrap { max-width:1040px; margin:0 auto; }
+  header.hero h1 { margin:0 0 6px; font-size:30px; }
+  header.hero p { margin:4px 0; max-width:820px; opacity:.95; }
+  header.hero .by { margin-top:14px; font-size:14px; }
+  header.hero a { color:#fff; }
+  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); z-index:5; }
+  nav .wrap { max-width:1040px; margin:0 auto; padding:8px 24px; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; }
+  nav a { color:var(--accent); text-decoration:none; font-weight:600; }
+  main { max-width:1040px; margin:0 auto; padding:8px 24px 40px; }
+  section { padding-top:22px; border-bottom:1px solid var(--line); padding-bottom:22px; }
+  section:last-of-type { border-bottom:none; }
+  h2 { font-size:22px; margin:0 0 4px; color:var(--accent); }
+  h2 .n { display:inline-block; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; text-align:center; line-height:30px; font-size:15px; margin-right:8px; vertical-align:2px; }
+  h3 { font-size:16px; margin:18px 0 6px; }
+  .lead { color:var(--muted); margin:0 0 12px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 4px; font-size:13.5px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:var(--soft); font-weight:600; }
+  td.c { text-align:center; white-space:nowrap; }
+  .tag { display:inline-block; padding:0 6px; border-radius:4px; font-size:12px; font-weight:600; }
+  .must { background:#fde2e1; color:#9b1c1c; } .should { background:#e3ecfb; color:#1e429f; } .could { background:#eef2f6; color:#52606d; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:#fafcfd; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:10px; }
+  .phases { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin:10px 0; }
+  .phase { background:var(--soft); border-radius:6px; padding:8px; font-size:13px; }
+  .phase b { display:block; color:var(--accent); }
+  .flow { display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:8px 0 14px; }
+  .step { border:1.5px solid var(--accent); border-radius:6px; padding:7px 9px; font-size:13px; background:#fff; max-width:170px; }
+  .step small { display:block; color:var(--muted); font-size:11.5px; }
+  .dec { border-style:dashed; background:var(--warn); }
+  .end { background:var(--soft); }
+  .arrow { align-self:center; padding:0 6px; color:var(--accent); font-weight:700; }
+  .note { background:var(--warn); border-left:4px solid #d69e2e; padding:8px 12px; font-size:13.5px; margin:10px 0; }
+  .dl { display:inline-block; background:var(--accent); color:#fff; padding:7px 12px; border-radius:6px; text-decoration:none; font-weight:600; font-size:14px; }
+  ul.check { list-style:none; padding-left:0; margin:4px 0; }
+  ul.check li::before { content:"\2610  "; color:var(--accent); }
+  footer { max-width:1040px; margin:0 auto; padding:18px 24px 40px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); }
+  @media (max-width:760px) { .phases { grid-template-columns:repeat(2,1fr); } }
+  @media print {
+    nav { display:none; } header.hero { padding:18px 20px; } body { font-size:12px; }
+    section { break-inside:auto; } h2 { break-after:avoid; } .flow, .card { break-inside:avoid; } table { break-inside:auto; } tr { break-inside:avoid; } thead, tr:first-child { break-after:avoid; }
+    .phases { grid-template-columns:repeat(7,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <h1>HRMS Implementation Toolkit</h1>
+  <p>The working documents I use to take an HR system from "signed" to "used every day": requirements, approval flows, data templates, testing, go-live and adoption.</p>
+  <p>Written from my own rollouts of Keka, Darwinbox and greytHR. Tool-neutral, so it fits any HRMS.</p>
+  <p class="by">Geetika Tiwari, SHRM-CP &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/geetikat">linkedin.com/in/geetikat</a> &nbsp;|&nbsp; Also see: <a href="https://geetikatiwari1720-dotcom.github.io/true-curve/">True Curve</a>, a performance management prototype</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#overview">Overview</a><a href="#requirements">1. Requirements</a><a href="#flows">2. Approval flows</a><a href="#data">3. Data template</a><a href="#uat">4. Testing (UAT)</a><a href="#golive">5. Go-live</a><a href="#adoption">6. Adoption (ADKAR)</a><a href="#training">7. Training guide</a>
+</div></nav>
+
+<main>
+
+<section id="overview">
+  <h2>Project at a glance</h2>
+  <p class="lead">Sample client used throughout: <b>Kestrel Logistics Pvt Ltd</b> (fictional), 320 employees across Bengaluru and Pune, moving leave, attendance, onboarding and performance from spreadsheets and email to an HRMS.</p>
+  <div class="phases">
+    <div class="phase"><b>1. Discover</b>Weeks 1–2. Workshops, current process, policies.</div>
+    <div class="phase"><b>2. Design</b>Week 3. Future process, approval flows, sign-off.</div>
+    <div class="phase"><b>3. Configure</b>Weeks 4–5. Structure, policies, workflows, roles.</div>
+    <div class="phase"><b>4. Data</b>Weeks 4–6. Clean, validate and load employee data.</div>
+    <div class="phase"><b>5. Test</b>Week 6. Pilot group and user acceptance testing.</div>
+    <div class="phase"><b>6. Train & go live</b>Week 7. Manager and employee training, launch.</div>
+    <div class="phase"><b>7. Hypercare</b>Weeks 8–9. Daily issue triage, adoption tracking.</div>
+  </div>
+  <h3>Who does what (RACI)</h3>
+  <table>
+    <tr><th>Activity</th><th>HR implementation lead</th><th>Client HR head</th><th>Vendor configuration team</th><th>Business leaders</th><th>IT</th></tr>
+    <tr><td>Requirements workshops</td><td class="c">R</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+    <tr><td>Approval flow design and sign-off</td><td class="c">R</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+    <tr><td>System configuration</td><td class="c">C</td><td class="c">I</td><td class="c">R/A</td><td class="c">I</td><td class="c">C</td></tr>
+    <tr><td>Employee data cleaning and validation</td><td class="c">R</td><td class="c">A</td><td class="c">C</td><td class="c">I</td><td class="c">I</td></tr>
+    <tr><td>User acceptance testing</td><td class="c">R</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+    <tr><td>Single sign-on and email setup</td><td class="c">I</td><td class="c">I</td><td class="c">C</td><td class="c">I</td><td class="c">R/A</td></tr>
+    <tr><td>Training and adoption</td><td class="c">R</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)">R = does the work, A = owns the decision, C = consulted, I = kept informed.</p>
+</section>
+
+<section id="requirements">
+  <h2><span class="n">1</span>Requirements checklist</h2>
+  <p class="lead">The questions I ask in discovery workshops, with the decision recorded for the sample client. Every "Must" is signed off by the HR head before configuration starts.</p>
+  <table>
+    <tr><th style="width:15%">Area</th><th style="width:38%">Question to settle</th><th>Kestrel's decision (sample)</th><th style="width:8%">Priority</th></tr>
+    <tr><td>Org structure</td><td>Which levels exist (company, location, department, team) and who heads each?</td><td>2 locations, 7 departments, 24 teams; each team has one manager.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Org structure</td><td>Grades or bands, and do policies differ by grade?</td><td>4 bands (B1–B4); leave and approvals differ for B4.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Employee data</td><td>Which fields are mandatory on day one, and who owns each?</td><td>Field list in section 3; HR operations owns all fields.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Leave</td><td>Leave types, yearly quota, accrual (monthly or yearly), carry-forward and encashment rules?</td><td>Casual 8, Sick 8, Earned 18 (monthly accrual, carry forward up to 30).</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Leave</td><td>Who approves, how many levels, and what happens if the approver is away?</td><td>Manager approves; auto-escalates to department head after 48 hours.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Leave</td><td>Sandwich rule, half-days, leave in probation, holidays per location?</td><td>Half-days yes; no earned leave in probation; separate holiday lists.</td><td class="c"><span class="tag should">Should</span></td></tr>
+    <tr><td>Attendance</td><td>How is attendance captured (biometric, web, mobile), shifts and grace time?</td><td>Web and mobile check-in; one general shift; 15-minute grace.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Attendance</td><td>How many regularisation requests a month, and who approves?</td><td>3 a month; manager approves.</td><td class="c"><span class="tag should">Should</span></td></tr>
+    <tr><td>Onboarding</td><td>Pre-joining documents, day-one checklist, and who owns each task (HR, IT, manager)?</td><td>12-task checklist split across HR, IT, admin and manager.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Performance</td><td>Review cycle, rating scale, goal setting, who reviews (self, peer, manager), calibration?</td><td>Annual cycle; 5-point scale; self and manager review; department calibration.</td><td class="c"><span class="tag should">Should</span></td></tr>
+    <tr><td>Access</td><td>Roles and what each can see or approve (employee, manager, HR, leadership, admin)?</td><td>5 roles; managers see only their team; payroll data HR-only.</td><td class="c"><span class="tag must">Must</span></td></tr>
+    <tr><td>Reports</td><td>Which reports does leadership need in month one?</td><td>Headcount, leave balance, attendance exceptions, joiners and leavers.</td><td class="c"><span class="tag should">Should</span></td></tr>
+    <tr><td>Integrations</td><td>Payroll, single sign-on, email, biometric devices?</td><td>Payroll stays with the current vendor for phase 1; monthly export.</td><td class="c"><span class="tag could">Could</span></td></tr>
+  </table>
+</section>
+
+<section id="flows">
+  <h2><span class="n">2</span>Approval flows</h2>
+  <p class="lead">Agreed future-state flows, drawn before anything is configured. Dashed boxes are decisions.</p>
+
+  <h3>Leave request</h3>
+  <div class="flow">
+    <div class="step">Employee applies<small>Type, dates, reason</small></div><div class="arrow">&rarr;</div>
+    <div class="step dec">Enough balance?<small>No: request blocked with message</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Manager notified<small>Email and app</small></div><div class="arrow">&rarr;</div>
+    <div class="step dec">Decision within 48 h?<small>No: escalates to department head</small></div><div class="arrow">&rarr;</div>
+    <div class="step dec">Approved?<small>Rejected: employee told, balance unchanged</small></div><div class="arrow">&rarr;</div>
+    <div class="step end">Balance updated<small>Attendance marked, team calendar updated</small></div>
+  </div>
+
+  <h3>Attendance regularisation</h3>
+  <div class="flow">
+    <div class="step">Missed or late check-in flagged<small>Daily exception report</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Employee raises request<small>Reason and actual time</small></div><div class="arrow">&rarr;</div>
+    <div class="step dec">Under 3 this month?<small>No: needs HR approval too</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Manager approves or rejects</div><div class="arrow">&rarr;</div>
+    <div class="step end">Attendance corrected<small>Feeds monthly payroll export</small></div>
+  </div>
+
+  <h3>Performance review cycle</h3>
+  <div class="flow">
+    <div class="step">HR launches cycle<small>Forms, timeline, eligible employees</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Self-review<small>Employee, 1 week</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Manager review<small>Rating and comments, 1 week</small></div><div class="arrow">&rarr;</div>
+    <div class="step dec">Calibration<small>Department heads align ratings</small></div><div class="arrow">&rarr;</div>
+    <div class="step">Manager shares result<small>One-to-one conversation</small></div><div class="arrow">&rarr;</div>
+    <div class="step end">Employee acknowledges<small>Cycle closed, reports to leadership</small></div>
+  </div>
+</section>
+
+<section id="data">
+  <h2><span class="n">3</span>Employee data upload template</h2>
+  <p class="lead">Bad data is the most common reason a go-live slips. Every field has an owner and a rule, and the file is checked against these rules before any upload.</p>
+  <p><a class="dl" href="employee-data-template.csv" download>Download the template (CSV)</a></p>
+  <table>
+    <tr><th>Field</th><th class="c">Required</th><th>Format</th><th>Validation rule</th><th>Example</th></tr>
+    <tr><td>employee_id</td><td class="c">Yes</td><td>Text</td><td>Unique; never reused, even after exit</td><td>KL0042</td></tr>
+    <tr><td>first_name, last_name</td><td class="c">Yes</td><td>Text</td><td>As on official ID; no titles</td><td>Ananya, Rao</td></tr>
+    <tr><td>work_email</td><td class="c">Yes</td><td>Email</td><td>Unique; company domain only</td><td>ananya.rao@kestrel.example</td></tr>
+    <tr><td>date_of_joining</td><td class="c">Yes</td><td>DD-MM-YYYY</td><td>One date format across the file; not after go-live date</td><td>14-03-2022</td></tr>
+    <tr><td>employment_type</td><td class="c">Yes</td><td>List</td><td>Full-time, Contract or Intern only</td><td>Full-time</td></tr>
+    <tr><td>department, team</td><td class="c">Yes</td><td>List</td><td>Must match the agreed org structure exactly (spelling, spaces)</td><td>Operations, Fleet South</td></tr>
+    <tr><td>designation, band</td><td class="c">Yes</td><td>List</td><td>Band must be B1–B4</td><td>Team Lead, B2</td></tr>
+    <tr><td>location</td><td class="c">Yes</td><td>List</td><td>Bengaluru or Pune; drives holiday list</td><td>Bengaluru</td></tr>
+    <tr><td>reporting_manager_id</td><td class="c">Yes*</td><td>Text</td><td>Must exist as an employee_id; blank only for the CEO; no one reports to themselves</td><td>KL0007</td></tr>
+    <tr><td>probation_end_date</td><td class="c">If on probation</td><td>DD-MM-YYYY</td><td>After date_of_joining</td><td>14-09-2022</td></tr>
+    <tr><td>leave_policy</td><td class="c">Yes</td><td>List</td><td>Must match a configured policy name</td><td>Standard-B1-B3</td></tr>
+    <tr><td>opening_earned_leave</td><td class="c">Yes</td><td>Number</td><td>0–30; signed off by HR head before upload</td><td>11.5</td></tr>
+  </table>
+  <div class="note"><b>Before upload:</b> run the file through the checks above, fix every error at the source spreadsheet (not in the system), and get the HR head's sign-off on opening leave balances. Load a 30-person pilot first, then the full file.</div>
+</section>
+
+<section id="uat">
+  <h2><span class="n">4</span>User acceptance testing script</h2>
+  <p class="lead">Run by the pilot group in week 6, with real users on real scenarios. Go-live needs every "Must" case passed.</p>
+  <table>
+    <tr><th>ID</th><th>Area</th><th>Scenario</th><th>Expected result</th><th class="c">Priority</th><th class="c">Result</th></tr>
+    <tr><td style="white-space:nowrap">L-01</td><td>Leave</td><td>Employee applies for 2 days casual leave with enough balance</td><td>Request reaches manager; balance shows as pending</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">L-02</td><td>Leave</td><td>Employee applies for more leave than the balance</td><td>Blocked with a clear message</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">L-03</td><td>Leave</td><td>Manager does not act for 48 hours</td><td>Request escalates to department head</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">L-04</td><td>Leave</td><td>Employee on probation applies for earned leave</td><td>Not allowed</td><td class="c"><span class="tag should">Should</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">L-05</td><td>Leave</td><td>Pune employee checks holidays</td><td>Sees the Pune list, not Bengaluru's</td><td class="c"><span class="tag should">Should</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">A-01</td><td>Attendance</td><td>Check-in 10 minutes late</td><td>Within grace; marked present</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">A-02</td><td>Attendance</td><td>Fourth regularisation in a month</td><td>Routed to HR after manager approval</td><td class="c"><span class="tag should">Should</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">O-01</td><td>Onboarding</td><td>New joiner added with a joining date next week</td><td>Checklist tasks created for HR, IT, admin and manager</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">P-01</td><td>Performance</td><td>Employee submits self-review</td><td>Manager is notified; employee can no longer edit</td><td class="c"><span class="tag should">Should</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">R-01</td><td>Access</td><td>Manager opens another team's employee profile</td><td>Access denied</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">R-02</td><td>Access</td><td>Employee opens their own payslip section</td><td>Sees only their own data</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">D-01</td><td>Data</td><td>Spot-check 20 employee profiles against the source file</td><td>All fields match, including manager and leave balance</td><td class="c"><span class="tag must">Must</span></td><td class="c">&#9744;</td></tr>
+    <tr><td style="white-space:nowrap">RP-01</td><td>Reports</td><td>HR head runs the headcount report</td><td>Total matches the agreed headcount for the month</td><td class="c"><span class="tag should">Should</span></td><td class="c">&#9744;</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">Each failed case is logged with a screenshot, an owner (vendor or HR) and a fix date, then retested before sign-off.</p>
+</section>
+
+<section id="golive">
+  <h2><span class="n">5</span>Go-live checklist</h2>
+  <div class="grid">
+    <div class="card"><b>Two weeks before</b>
+      <ul class="check"><li>All "Must" test cases passed and signed off</li><li>Full employee file validated, zero errors</li><li>Opening leave balances signed off by HR head</li><li>Manager training sessions scheduled</li><li>Launch email and FAQ drafted</li></ul></div>
+    <div class="card"><b>One week before</b>
+      <ul class="check"><li>Full data loaded; 20-profile spot check done</li><li>Single sign-on and login emails tested</li><li>Managers trained (approvals, team view)</li><li>Help channel set up (email and chat group)</li><li>Old spreadsheet frozen: no edits after cutover date</li></ul></div>
+    <div class="card"><b>Go-live day</b>
+      <ul class="check"><li>Logins sent to all employees</li><li>Launch email from the CEO or HR head</li><li>Implementation lead available all day for questions</li><li>First-day issues logged and triaged by evening</li></ul></div>
+    <div class="card"><b>Hypercare, weeks 1–2</b>
+      <ul class="check"><li>Daily 15-minute issue review with the vendor</li><li>Track logins and first leave requests by team</li><li>Follow up with teams below 70% login</li><li>Week-2 review with the HR head; hand over to business-as-usual support</li></ul></div>
+  </div>
+</section>
+
+<section id="adoption">
+  <h2><span class="n">6</span>Adoption plan (ADKAR)</h2>
+  <p class="lead">A system that is configured but not used has failed. This plan treats adoption as part of the project, stage by stage.</p>
+  <table>
+    <tr><th style="width:14%">Stage</th><th style="width:26%">Goal</th><th>Actions</th><th style="width:24%">How we measure it</th></tr>
+    <tr><td><b>Awareness</b></td><td>Everyone knows what is changing, when, and why</td><td>CEO or HR head announcement; "what changes for you" one-pager; dates shared four weeks ahead</td><td>Announcement read; questions coming in</td></tr>
+    <tr><td><b>Desire</b></td><td>Employees and managers want to use it</td><td>Show the gain for each group: faster approvals, live leave balance, no more email chains; managers as early users in the pilot</td><td>Pilot feedback; manager sentiment in check-ins</td></tr>
+    <tr><td><b>Knowledge</b></td><td>People know how to do their main tasks</td><td>Short live sessions by role (employee, manager, HR); one-page guides (section 7); recorded demo</td><td>Training attendance by team</td></tr>
+    <tr><td><b>Ability</b></td><td>People can do it on their own, at work</td><td>Help channel; floor or video "office hours" in week 1; quick answers to the top 10 questions</td><td>Logins, first leave requests and approvals done in the system</td></tr>
+    <tr><td><b>Reinforcement</b></td><td>The new way sticks</td><td>Stop accepting leave by email after week 2; leadership reports only from the system; recognise teams that adopt early</td><td>Share of requests through the system; week-6 usage review</td></tr>
+  </table>
+</section>
+
+<section id="training">
+  <h2><span class="n">7</span>Training guide (one page per role)</h2>
+  <div class="grid">
+    <div class="card"><b>Employees: your first week</b>
+      <ol style="margin:6px 0 0 18px;padding:0"><li>Log in with your work email and check your profile details.</li><li>Check your leave balance and holiday list.</li><li>Apply for leave: choose type and dates, add a reason, submit.</li><li>Missed a check-in? Raise a regularisation with the actual time.</li><li>Questions: write to the HR help channel.</li></ol></div>
+    <div class="card"><b>Managers: your daily tasks</b>
+      <ol style="margin:6px 0 0 18px;padding:0"><li>Approve or reject leave within 48 hours, or it escalates.</li><li>Review regularisation requests for your team.</li><li>Use the team calendar before approving overlapping leave.</li><li>Complete onboarding tasks assigned to you for new joiners.</li><li>In review cycles: rate, comment, then hold the one-to-one.</li></ol></div>
+    <div class="card"><b>HR team: system owners</b>
+      <ol style="margin:6px 0 0 18px;padding:0"><li>Add new joiners using the data template rules.</li><li>Run the daily attendance exception report.</li><li>Answer help-channel questions; log repeat questions for the FAQ.</li><li>Raise system issues with the vendor, with screenshots.</li><li>Send the monthly headcount and leave reports to leadership.</li></ol></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Kestrel Logistics and all names and data on this page are fictional, created to show the method. The approach reflects my own HRMS rollouts.<br>
+  Geetika Tiwari, SHRM-CP &nbsp;|&nbsp; HR systems implementation and adoption &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/geetikat">LinkedIn</a>
+</footer>
+
+</body>
+</html>
